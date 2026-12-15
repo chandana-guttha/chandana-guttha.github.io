@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandana Guttha portfolio</title>
+<meta name="claude:search" content="Portfolio website of Chandana Guttha, a Java full stack developer with 8+ years of experience across banking, healthcare, retail payments and private cloud software. Dark futuristic design with a particle hero, floating navigation, animated counters, a build pipeline, project cards, a skills grid and expandable experience, plus a light and dark toggle. Similar to a modern developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: dark glass cards on a deep violet field, cyan and pink accents, floating pill nav, particle sphere hero. */
+:root{
+  --bg:#05030F; --bg2:#0C0920; --card:rgba(20,16,40,.72); --line:rgba(255,255,255,.09); --ink:#EEEBFF; --muted:#A39BC4;
+  --cyan:#22D3EE; --violet:#8B5CF6; --pink:#F472B6; --glow:rgba(139,92,246,.35); --chip:rgba(255,255,255,.04);
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#F6F5FF; --bg2:#ECE9FF; --card:rgba(255,255,255,.85); --line:rgba(40,25,110,.12); --ink:#14102B; --muted:#5C5680;
+  --cyan:#0A86A6; --violet:#6D4AFF; --pink:#D61F7E; --glow:rgba(109,74,255,.22); --chip:rgba(40,25,110,.05);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body);overflow-x:hidden}
+a{color:var(--cyan);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.06;text-wrap:balance;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;top:14px;left:0;right:0;z-index:20;pointer-events:none}
+.top .wrap{display:flex;justify-content:flex-end}
+.pillnav{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:6px;border-radius:99px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 40px -12px rgba(0,0,0,.5);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.pillnav::-webkit-scrollbar{display:none}
+.pillnav a{font:500 14.5px var(--body);color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;white-space:nowrap;transition:background .2s,color .2s}
+.pillnav a:hover,.pillnav a.on{background:color-mix(in srgb,var(--violet) 22%,transparent)}
+.pillnav button{display:grid;place-items:center;flex:none;color:var(--ink);background:none;border:0;border-radius:99px;padding:6px 12px;cursor:pointer}
+.pillnav button:hover{background:color-mix(in srgb,var(--cyan) 18%,transparent)}
+@media (max-width:760px){.top .wrap{justify-content:center;padding:0 10px}.pillnav a{padding:8px 10px;font-size:13.5px}}
+</style>
+<header class="top"><div class="wrap">
+  <nav class="pillnav" aria-label="Sections">
+    <a href="#top">Home</a><a href="#about">About</a><a href="#build">How I build</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <button id="theme" type="button" aria-label="Switch between dark and light theme"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+  </nav>
+</div></header>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:760px;background:radial-gradient(70% 60% at 82% 38%,color-mix(in srgb,var(--violet) 24%,transparent),transparent 70%),radial-gradient(50% 50% at 10% 90%,color-mix(in srgb,var(--cyan) 12%,transparent),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.45fr .55fr;gap:20px;align-items:center;padding-top:96px;padding-bottom:64px;min-height:760px}
+.id{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.ring{width:72px;height:72px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,var(--violet),var(--cyan),var(--pink),var(--violet));flex:none}
+.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg2);font:800 24px var(--display);letter-spacing:.02em}
+.id b{display:block;font:700 19px var(--display)}
+.id small{display:block;color:var(--muted);font-size:14.5px;line-height:1.4}
+.hero h1{font-size:clamp(44px,7.2vw,84px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.grad{background:linear-gradient(95deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{font:500 clamp(17px,2vw,22px) var(--mono);color:var(--cyan);margin:26px 0 0;min-height:1.6em}
+.typed::after{content:"";display:inline-block;width:9px;height:1.15em;background:var(--cyan);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:56ch;color:var(--muted);margin:22px 0 0;font-size:18.5px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:14px 24px;border-radius:14px;font:700 15.5px var(--display);text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 10px 30px -10px var(--glow)}
+.btn.primary{background:linear-gradient(120deg,var(--violet),var(--pink));border-color:transparent;color:#fff}
+.orb{position:relative;aspect-ratio:1;width:100%;max-width:470px;justify-self:center}
+.orb canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:92px}.orb{position:absolute;inset:auto -30% 0 auto;width:90%;opacity:.28;pointer-events:none;z-index:0}.hero .wrap>div{position:relative;z-index:1}}
+</style>
+<main id="top" class="hero">
+  <div class="wrap">
+    <div>
+      <div class="id"><div class="ring"><span>CG</span></div><div><b>Chandana Guttha</b><small>Java Full Stack Developer · United States · open to new roles</small></div></div>
+      <h1>Building <span class="grad">Java full stack</span> systems.</h1>
+      <p class="typed" id="typed" aria-label="Spring Boot, Angular, Kafka, AWS">Spring Boot · Kafka</p>
+      <p class="lede">I turn requirements into banking, healthcare and payments platforms people rely on every day: Spring Boot services, Angular and React front ends, and event-driven data flows. 8+ years across banking, healthcare, retail and private cloud.</p>
+      <div class="cta"><a class="btn primary" href="#work">Explore my work</a><a class="btn" href="mailto:chandana.immi1@gmail.com">Contact</a><a class="btn" href="https://www.linkedin.com/in/chandana-999g/">LinkedIn</a></div>
+    </div>
+    <div class="orb" aria-hidden="true"><canvas id="orb"></canvas></div>
+  </div>
+</main>
+
+<style>
+section{padding:96px 0 0}
+section>.wrap>h2{font-size:clamp(34px,5.4vw,60px);font-weight:800;letter-spacing:-.03em}
+.sub{color:var(--muted);margin:14px 0 34px;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 28px}
+.stat b{display:block;font:800 clamp(40px,5vw,54px) var(--display);letter-spacing:-.02em;background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--muted);margin-top:4px}
+</style>
+<section id="impact"><div class="wrap">
+  <h2>At a glance</h2>
+  <p class="sub">Where my experience has been applied.</p>
+  <div class="stats">
+    <div class="stat"><b data-to="8" data-suffix="+">8+</b><span>Years in IT</span></div>
+    <div class="stat"><b data-to="5">5</b><span>Employers: First Citizens, NextGen, 7-Eleven, VMware, NTT DATA</span></div>
+    <div class="stat"><b data-to="5">5</b><span>Domains: banking, healthcare, retail payments, cloud infrastructure, legacy modernization</span></div>
+    <div class="stat"><b data-to="3">3</b><span>Platforms: AWS, GCP and VMware private cloud</span></div>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:1.25fr .75fr;gap:22px}
+.glow{background:var(--card);border:1px solid color-mix(in srgb,var(--cyan) 45%,var(--line));border-radius:24px;padding:34px;box-shadow:0 20px 60px -20px var(--glow),inset 0 0 0 1px rgba(255,255,255,.02)}
+.glow p{margin:0 0 16px;color:var(--muted);font-size:17px}
+.glow p:last-child{margin:0}
+.glow p b{color:var(--ink);font-weight:500}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+.panel h3{font-size:24px;margin-bottom:12px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{padding:12px 0 12px 30px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.panel li:first-child{border-top:0}
+.panel li::before{content:"✦";position:absolute;left:0;color:var(--pink)}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="sub">Developer, engineer, owner of the whole stack.</p>
+  <div class="about">
+    <div class="glow">
+      <p>I started in 2016 at <b>NTT DATA</b>, rewriting a legacy M204 application suite as Java and Spring Boot services and proving every module by running old and new systems side by side.</p>
+      <p>At <b>VMware</b> I built backend services for Cloud Foundation upgrade automation. At <b>7-Eleven</b> I worked on retail payments and Kafka event flows. At <b>NextGen Healthcare</b> I built clinical workflows with HL7 and FHIR integrations. Today at <b>First Citizens Bank</b> I build the account and transaction services behind customer banking screens.</p>
+      <p>I write tests before code, keep services observable, and ship through CI/CD with quality and dependency gates. I also hold a Master's in Operations Management from the University of Arkansas.</p>
+    </div>
+    <div class="panel">
+      <h3>What I do</h3>
+      <ul>
+        <li>Spring Boot microservices and REST APIs secured with Spring Security and JWT</li>
+        <li>Angular and React front ends wired to those APIs</li>
+        <li>Event-driven flows with Kafka, JMS and ActiveMQ</li>
+        <li>Oracle, PostgreSQL, SQL Server, DB2, MongoDB and Redis data layers</li>
+        <li>Docker, Kubernetes and Jenkins on AWS and GCP</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pipe{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.step{flex:1 0 128px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:16px 14px;border:1px solid var(--line);border-radius:16px;background:var(--chip);text-align:center;position:relative}
+.step i{font:500 11.5px var(--mono);color:var(--violet);font-style:normal}
+.step b{font:700 16px var(--display)}
+.step small{color:var(--muted);font:400 12px/1.35 var(--mono)}
+.link{flex:0 0 22px;align-self:center;height:2px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.step.last{border-color:var(--cyan);box-shadow:0 0 30px -4px color-mix(in srgb,var(--cyan) 55%,transparent)}
+.step.last i{color:var(--cyan)}
+.cap{color:var(--muted);margin:18px 0 0;font-size:16px}
+@media (max-width:860px){.pipe{flex-direction:column;overflow:visible}.step{flex:none}.link{width:2px;height:16px;flex:none;align-self:center}}
+</style>
+<section id="build"><div class="wrap">
+  <h2>How I build</h2>
+  <p class="sub">A service's path from spec to production in my current role.</p>
+  <div class="pipe">
+    <div class="step"><i>01</i><b>Spec</b><small>OpenAPI</small></div><span class="link"></span>
+    <div class="step"><i>02</i><b>Build</b><small>Spring Boot · JWT</small></div><span class="link"></span>
+    <div class="step"><i>03</i><b>Test</b><small>JUnit · Mockito · TDD</small></div><span class="link"></span>
+    <div class="step"><i>04</i><b>Events</b><small>Kafka topics</small></div><span class="link"></span>
+    <div class="step"><i>05</i><b>Gate</b><small>SonarQube · Fossa</small></div><span class="link"></span>
+    <div class="step"><i>06</i><b>Ship</b><small>Docker · K8s · Jenkins</small></div><span class="link"></span>
+    <div class="step last"><i>07</i><b>Observe</b><small>Dynatrace · CloudWatch</small></div>
+  </div>
+  <p class="cap">APIs start from OpenAPI specs, tests come before code, builds pass quality and license scans, and production is monitored.</p>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cyan) 60%,transparent);box-shadow:0 24px 60px -24px var(--glow)}
+.kick{font:700 13px var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--cyan)}
+.pcard h3{font-size:25px;font-weight:700;letter-spacing:-.01em}
+.pcard p{margin:0;color:var(--muted);font-size:16.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:400 14px var(--body);padding:5px 14px;border-radius:99px;background:var(--chip);border:1px solid var(--line)}
+.hl{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.hl span{font:500 14px var(--body);color:var(--muted)}
+.hl b{display:block;font:800 34px/1.05 var(--display);letter-spacing:-.02em;background:linear-gradient(100deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pcard{position:relative}
+.pcard .kick{padding-right:64px}
+.num{position:absolute;top:24px;right:28px;font:800 40px var(--display);color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--violet) 70%,transparent)}
+</style>
+<section id="work"><div class="wrap">
+  <h2>Featured work</h2>
+  <p class="sub">One project from each role.</p>
+  <div class="cards">
+    <article class="pcard"><span class="num" aria-hidden="true">01</span><div class="kick">First Citizens Bank · Sr. Full Stack Developer</div><h3>Event-driven banking services</h3><p>Account and transaction microservices behind the customer banking screens, with JWT-secured APIs generated from OpenAPI specs and Kafka events for downstream services.</p><div class="tags"><span>Spring Boot</span><span>Angular</span><span>Kafka</span><span>Oracle</span><span>Redis</span><span>AWS</span></div><div class="hl"><span><b>3</b> data stores</span><span><b>3</b> AWS services</span></div></article>
+    <article class="pcard"><span class="num" aria-hidden="true">02</span><div class="kick">NextGen Healthcare · Java Full Stack Developer</div><h3>Clinical workflows and integrations</h3><p>Patient registration, scheduling and provider workflows, connected to external clinical systems over HL7 and FHIR, with long-running tasks moved to ActiveMQ.</p><div class="tags"><span>Spring Boot</span><span>Angular</span><span>HL7/FHIR</span><span>ActiveMQ</span><span>WireMock</span></div><div class="hl"><span><b>2</b> healthcare standards</span><span><b>3</b> user roles</span></div></article>
+    <article class="pcard"><span class="num" aria-hidden="true">03</span><div class="kick">7-Eleven · Software Engineer II</div><h3>Retail payments platform</h3><p>Payment microservices for store transactions, with events streamed through Kafka and loaded into PostgreSQL by Kafka Connect sink connectors, plus a React transaction history view.</p><div class="tags"><span>Spring MVC</span><span>React</span><span>Kafka Connect</span><span>PostgreSQL</span><span>JMeter</span></div><div class="hl"><span><b>3</b> payment rule areas</span><span><b>2</b> test types: unit and load</span></div></article>
+    <article class="pcard"><span class="num" aria-hidden="true">04</span><div class="kick">VMware · Software Engineer</div><h3>Cloud Foundation upgrade automation</h3><p>Backend services for SDDC Manager that download, validate and sync upgrade bundles across connected and air-gapped environments, and coordinate rolling host updates through vCenter, ESXi and NSX-T.</p><div class="tags"><span>Spring Boot</span><span>React</span><span>Kafka</span><span>Prometheus</span><span>Grafana</span></div><div class="hl"><span><b>3</b> platform APIs</span><span><b>2</b> environment types</span></div></article>
+    <article class="pcard"><span class="num" aria-hidden="true">05</span><div class="kick">NTT DATA · Sr Associate</div><h3>Legacy M204 modernization</h3><p>Business modules rewritten as Java and Spring Boot services on DB2 with Angular front ends, each module signed off by comparing old and new outputs in parallel runs.</p><div class="tags"><span>Spring Data JPA</span><span>Hibernate</span><span>DB2</span><span>Angular</span><span>SOAP/XML</span></div><div class="hl"><span><b>3</b> shared Angular components</span><span><b>2</b> systems compared</span></div></article>
+  </div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.sk:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cyan) 55%,transparent);box-shadow:0 20px 50px -22px var(--glow)}
+.sk h3{font-size:20px;color:var(--cyan);margin-bottom:16px;font-weight:700}
+.sk div{display:flex;flex-wrap:wrap;gap:8px}
+.sk span{font:400 14px var(--body);padding:5px 13px;border-radius:99px;background:var(--chip);border:1px solid var(--line)}
+</style>
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="sub">54 tools across 8 areas.</p>
+  <div class="skills">
+    <div class="sk"><h3>Frontend</h3><div><span>Angular</span><span>React.js</span><span>TypeScript</span><span>JavaScript</span><span>RxJS</span><span>HTML5</span><span>CSS3</span></div></div>
+    <div class="sk"><h3>Backend</h3><div><span>Java</span><span>Spring Boot</span><span>Spring MVC</span><span>Spring Security</span><span>Spring Data JPA</span><span>Hibernate</span><span>REST</span><span>SOAP/XML</span><span>OpenAPI/Swagger</span><span>JWT</span></div></div>
+    <div class="sk"><h3>Messaging and integration</h3><div><span>Apache Kafka</span><span>Kafka Connect</span><span>JMS</span><span>ActiveMQ</span><span>HL7</span><span>FHIR</span></div></div>
+    <div class="sk"><h3>Databases</h3><div><span>Oracle</span><span>PostgreSQL</span><span>SQL Server</span><span>DB2</span><span>MongoDB</span><span>Redis</span></div></div>
+    <div class="sk"><h3>Cloud and DevOps</h3><div><span>AWS (EC2, S3, RDS)</span><span>GCP</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>SonarQube</span><span>Fossa</span><span>Git</span><span>GitHub</span></div></div>
+    <div class="sk"><h3>Testing</h3><div><span>JUnit 5</span><span>Mockito</span><span>REST Assured</span><span>WireMock</span><span>JMeter</span><span>Postman</span><span>Insomnia</span><span>Bruno</span></div></div>
+    <div class="sk"><h3>Observability</h3><div><span>Dynatrace</span><span>Prometheus</span><span>Grafana</span><span>AWS CloudWatch</span><span>SLF4J</span><span>Log4j</span></div></div>
+    <div class="sk"><h3>AI-assisted development</h3><div><span>GitHub Copilot CLI</span><span>MCP servers (Dynatrace, GitHub)</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.xp{display:grid;gap:18px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 30px;transition:border-color .25s,box-shadow .25s}
+.job:hover,.job[open]{border-color:color-mix(in srgb,var(--cyan) 45%,transparent);box-shadow:0 20px 60px -26px var(--glow)}
+.job summary{list-style:none;cursor:pointer}
+.job summary::-webkit-details-marker{display:none}
+.row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.row .when{text-align:right;color:var(--muted);font-size:15px;line-height:1.5}
+.job h3{font-size:26px;font-weight:700;margin:6px 0 8px}
+.job .one{color:var(--muted);margin:0 0 14px;max-width:70ch;font-size:16.5px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badges span{font:700 13px var(--display);padding:5px 12px;border-radius:9px;color:#fff;background:linear-gradient(120deg,var(--violet),var(--pink))}
+.more{display:inline-block;margin-top:16px;font:700 16px var(--display);color:var(--cyan)}
+.more::before{content:"+ "}
+.job[open] .more::before{content:"− "}
+.job ul{margin:16px 0 0;padding-left:20px;max-width:74ch}
+.job li{margin-bottom:8px;color:var(--muted);font-size:16px}
+.job li::marker{color:var(--pink)}
+</style>
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="sub">Select "Key work" for details.</p>
+  <div class="xp">
+    <details class="job">
+      <summary><div class="row"><div><div class="kick">First Citizens Bank</div><h3>Sr. Full Stack Developer</h3></div><div class="when">Sep 2025 – Present<br>Los Angeles, CA</div></div>
+      <p class="one">Account and transaction microservices and Angular banking screens on AWS.</p>
+      <div class="badges"><span>Kafka events</span><span>JWT security</span><span>Redis caching</span></div><span class="more">Key work</span></summary>
+      <ul>
+        <li>Built the account and transaction microservices in Java and Spring Boot behind the bank's customer screens, with REST APIs generated from OpenAPI specs and tested in Bruno.</li>
+        <li>Added JWT authentication and authorization with Spring Security, and published account and transaction events to Kafka so downstream services react without direct calls.</li>
+        <li>Built Angular reactive forms with validation and an HTTP interceptor that attaches the JWT to every API call.</li>
+        <li>Tuned Oracle queries, indexes and stored procedures, added Redis caching for hot account reads, and kept audit records in MongoDB.</li>
+        <li>Ran services in Docker and Kubernetes on AWS, with Jenkins pipelines gated by SonarQube and Fossa, monitored in Dynatrace and CloudWatch.</li>
+        <li>Followed TDD with JUnit and Mockito, and used GitHub Copilot CLI with MCP servers for Dynatrace and GitHub to speed up debugging and pull request work.</li>
+      </ul>
+    </details>
+    <details class="job">
+      <summary><div class="row"><div><div class="kick">NextGen Healthcare</div><h3>Java Full Stack Developer</h3></div><div class="when">Oct 2022 – May 2024<br>Atlanta, GA</div></div>
+      <p class="one">Patient management, scheduling and provider workflows with HL7 and FHIR integrations.</p>
+      <div class="badges"><span>HL7/FHIR</span><span>ActiveMQ</span><span>Role-based access</span></div><span class="more">Key work</span></summary>
+      <ul>
+        <li>Built Angular modules for patient management, appointment scheduling and provider workflows, with role-based route guards.</li>
+        <li>Implemented a search-as-you-type patient search with RxJS debounceTime and switchMap, cancelling outdated requests.</li>
+        <li>Implemented registration and clinical rules in Java, Spring Boot and Spring MVC, secured with Spring Security and role-based access control.</li>
+        <li>Connected external healthcare systems through REST APIs using HL7 and FHIR, and moved long-running tasks to JMS on ActiveMQ.</li>
+        <li>Mocked clinical systems with WireMock so integration tests ran without live dependencies, and ran code reviews for standards and design patterns.</li>
+      </ul>
+    </details>
+    <details class="job">
+      <summary><div class="row"><div><div class="kick">7-Eleven</div><h3>Software Engineer II</h3></div><div class="when">Jan 2021 – Jul 2022<br>Irving, TX</div></div>
+      <p class="one">Payment microservices and a React transaction history for the retail payment platform.</p>
+      <div class="badges"><span>Kafka Connect</span><span>PostgreSQL</span><span>Kubernetes on GCP</span></div><span class="more">Key work</span></summary>
+      <ul>
+        <li>Maintained the Java and Spring Boot payment microservices that processed store transactions, including validation, authorization and exception handling.</li>
+        <li>Streamed transaction events through Kafka and loaded them into PostgreSQL with Kafka Connect sink connectors, with no custom consumer code.</li>
+        <li>Built a React transaction history view with server-side sorting, filtering and pagination, and shared error components for failed lookups.</li>
+        <li>Packaged services as Docker images for Kubernetes on GCP, released through Jenkins, and load-tested payment APIs with JMeter.</li>
+      </ul>
+    </details>
+    <details class="job">
+      <summary><div class="row"><div><div class="kick">VMware</div><h3>Software Engineer</h3></div><div class="when">Apr 2018 – Dec 2020<br>Bangalore, India</div></div>
+      <p class="one">Backend services and React upgrade workflows for VMware Cloud Foundation SDDC Manager.</p>
+      <div class="badges"><span>Air-gapped upgrades</span><span>Kafka workflows</span><span>Prometheus + Grafana</span></div><span class="more">Key work</span></summary>
+      <ul>
+        <li>Built Java and Spring Boot services for cluster provisioning and software upgrade automation on VCF 3.x and 4.x.</li>
+        <li>Developed Software Depot APIs that download, validate and sync upgrade bundles across connected and air-gapped environments.</li>
+        <li>Integrated with vCenter, ESXi and NSX-T for pre-upgrade health checks and rolling host updates.</li>
+        <li>Designed asynchronous upgrade workflows with Spring, Kafka and PostgreSQL, including retries and failure handling.</li>
+        <li>Exposed metrics to Prometheus and built Grafana dashboards and alerts that flagged stalled upgrades; applied TDD with JUnit 5, Mockito and REST Assured, tracked in SonarQube.</li>
+      </ul>
+    </details>
+    <details class="job">
+      <summary><div class="row"><div><div class="kick">NTT DATA</div><h3>Svc IT Dev Program Sr Associate II</h3></div><div class="when">Jun 2016 – Mar 2018<br>Bangalore, India</div></div>
+      <p class="one">Modernized a legacy M204 application suite into Java services and Angular front ends.</p>
+      <div class="badges"><span>M204 to Java</span><span>DB2</span><span>Parallel-run sign-off</span></div><span class="more">Key work</span></summary>
+      <ul>
+        <li>Rewrote business modules as Java and Spring Boot services backed by DB2, mapping legacy M204 procedures and interfaces to their Java equivalents.</li>
+        <li>Built Angular forms with field validations matching the legacy screens, and shared components for headers, search panels and result grids.</li>
+        <li>Implemented service and data layers with Spring Data JPA and Hibernate, and integrated with downstream SOAP/XML services.</li>
+        <li>Wrote batch loaders for historical data, validated legacy data with Toad for DB2, and compared old and new outputs in parallel runs to sign off each module.</li>
+        <li>Maintained Swagger documentation, logging with SLF4J and Log4j, and first-level support after go-live.</li>
+      </ul>
+    </details>
+  </div>
+</div></section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.ed{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.ed h3{font-size:22px;margin:6px 0}
+.ed p{margin:0;color:var(--muted)}
+</style>
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="edu">
+    <div class="ed"><div class="kick">Aug 2024 – Mar 2026</div><h3>Master's, Operations Management</h3><p>University of Arkansas, Fayetteville, USA</p></div>
+    <div class="ed"><div class="kick">Aug 2011 – May 2015</div><h3>Bachelor of Engineering, Electrical and Electronics Engineering</h3><p>VTU, Karnataka, India</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{margin:100px 0 0;text-align:center;padding:72px 28px;border-radius:30px;background:linear-gradient(125deg,color-mix(in srgb,var(--violet) 40%,var(--bg)),color-mix(in srgb,var(--pink) 30%,var(--bg)));border:1px solid var(--line)}
+.contact h2{font-size:clamp(32px,5vw,54px);font-weight:800;letter-spacing:-.03em}
+.contact p{max-width:46ch;margin:16px auto 30px;color:var(--ink);opacity:.85;font-size:18px}
+.contact .cta{justify-content:center;margin:0}
+footer{text-align:center;padding:36px 0 56px;color:var(--muted);font:400 13px var(--mono)}
+</style>
+<div class="wrap">
+  <div class="contact" id="contact">
+    <h2>Let's build something solid.</h2>
+    <p>Open to Java full stack roles. Email is the fastest way to reach me.</p>
+    <div class="cta"><a class="btn primary" href="mailto:chandana.immi1@gmail.com">chandana.immi1@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/chandana-999g/">LinkedIn</a></div>
+  </div>
+</div>
+<footer>© 2026 Chandana Guttha</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Theme toggle: dark by default, kept in memory only. */
+  var root=document.documentElement,btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    root.setAttribute('data-theme',root.getAttribute('data-theme')==='light'?'dark':'light');
+    colors=null;
+  });
+
+  /* Typed line */
+  var el=document.getElementById('typed');
+  var words=['Spring Boot · Kafka','Angular · React','Oracle · PostgreSQL','Docker · Kubernetes · AWS'];
+  if(!reduce){
+    var wi=0,ci=words[0].length,del=true,wait=45;
+    setInterval(function(){
+      if(wait>0){wait--;return}
+      var w=words[wi];
+      if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}
+      else{ci++;if(ci>=words[wi].length){del=true;wait=14}}
+      el.textContent=words[wi].slice(0,ci);
+    },70);
+  }
+
+  /* Counters: final value is in the HTML; count up once when scrolled into view. */
+  var nums=document.querySelectorAll('[data-to]');
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;io.unobserve(e.target);
+      var n=e.target,to=+n.dataset.to,suf=n.dataset.suffix||'',t0=performance.now();
+      (function tick(t){var p=Math.min(1,(t-t0)/1200),v=Math.round(to*(1-Math.pow(1-p,3)));n.textContent=v+(p===1?suf:'');if(p<1)requestAnimationFrame(tick)})(t0);
+    })},{threshold:.6});
+    nums.forEach(function(n){io.observe(n)});
+  }
+
+  /* Active nav link */
+  var links=[].slice.call(document.querySelectorAll('.pillnav a'));
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}
+    })},{rootMargin:'-45% 0px -50% 0px'});
+    ['top','about','build','work','skills','experience','contact'].forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
+  }
+
+  /* Particle sphere */
+  var cv=document.getElementById('orb'),cx=cv.getContext('2d'),pts=[],N=260,W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),mx=0,my=0,colors=null,ang=0;
+  var cols=['#22D3EE','#8B5CF6','#F472B6'];
+  for(var i=0;i<N;i++){
+    var u=Math.random()*2-1,th=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);
+    pts.push({x:r*Math.cos(th),y:u,z:r*Math.sin(th),c:cols[i%3],s:Math.random()*1.6+.8,sh:Math.random()*.12});
+  }
+  function size(){var b=cv.getBoundingClientRect();W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    var R=Math.min(W,H)*.42,ca=Math.cos(ang),sa=Math.sin(ang),tx=my*.5,ct=Math.cos(tx),st=Math.sin(tx),light=root.getAttribute('data-theme')==='light';
+    for(var i=0;i<N;i++){
+      var p=pts[i],x=p.x*ca-p.z*sa,z=p.x*sa+p.z*ca,y=p.y*ct-z*st;z=p.y*st+z*ct;
+      var k=1/(1.9-z*.55),px=W/2+x*R*k*1.6+mx*14*z,py=H/2+y*R*k*1.6;
+      cx.globalAlpha=Math.max(.15,Math.min(1,(z+1.3)/2.2))*(light?.8:1);
+      cx.fillStyle=light?(p.c==='#22D3EE'?'#0A86A6':p.c==='#8B5CF6'?'#6D4AFF':'#D61F7E'):p.c;
+      cx.beginPath();cx.arc(px,py,p.s*k*1.5,0,6.283);cx.fill();
+    }
+    cx.globalAlpha=1;
+  }
+  size();draw();
+  window.addEventListener('resize',function(){size();draw()});
+  if(!reduce){
+    window.addEventListener('mousemove',function(e){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2});
+    (function loop(){ang+=.0035;draw();requestAnimationFrame(loop)})();
+  }
+})();
+</script>
+</body>
+</html>
